@@ -4,6 +4,7 @@ from pypdf import PdfReader
 import re
 import sys
 
+
 pastadownloads = Path.home() / "Downloads"
 nomepdf = input("Nome do PDF: ").strip(" \"'")
 
@@ -55,3 +56,9 @@ print(f"Páginas vazias: {vazias}")
 print(f"Tamanho do texto: {len(texto_final)} caracteres")
 print(texto_final[:300])
 
+palavras = re.findall(r"[^\W\d_]+(?:-[^\W\d_]+)*", texto_final.lower())
+contagem = Counter(palavras)
+
+top30 = contagem.most_common(30)
+for palavra, qtd in top30:
+    print(f"{palavra}: {qtd}")

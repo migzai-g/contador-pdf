@@ -2,6 +2,7 @@ from collections import Counter
 from pathlib import Path
 from pypdf import PdfReader
 import re
+import sys
 
 pastadownloads = Path.home() / "Downloads"
 nomepdf = input("Nome do PDF: ").strip(" \"'")
@@ -34,15 +35,23 @@ else:
     except ValueError:
         print("Erro: digite um número inteiro válido.")
 
-if pdfescolhido:
-    print(f"Abrindo: {pdfescolhido}")
+if not pdfescolhido:
+    sys.exit("Nenhum PDF foi escolhido. Encerrando o programa.")
 
+print(f"\nAbrindo: {pdfescolhido.name}\n")
 leitor = PdfReader(pdfescolhido)
 
-paginas_total = len(leitor.pages)
+paginas_texto = [pagina.extract_text() or "" for pagina in leitor.pages]
 
-print(paginas_total)
+vazias = 0
+for texto in paginas_texto:
+    if not texto.strip():
+        vazias += 1
 
-indice = 0
-texto_pag = leitor.pages[60].extract_text()
-print(texto_pag)
+texto_final = "\n".join(paginas_texto)
+
+print(f"Páginas lidas: {len(paginas_texto)} de {len(leitor.pages)}")
+print(f"Páginas vazias: {vazias}")
+print(f"Tamanho do texto: {len(texto_final)} caracteres")
+print(texto_final[:300])
+

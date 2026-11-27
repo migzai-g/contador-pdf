@@ -3,11 +3,11 @@ from pathlib import Path
 from pypdf import PdfReader
 import re
 
-pastadownloads = Path.home() / "Downloads" 
+pastadownloads = Path.home() / "Downloads"
 nomepdf = input("Nome do PDF: ").strip(" \"'")
 
 if nomepdf.lower().endswith(".pdf"):
-    nomepdf = nomepdf [:-4]
+    nomepdf = nomepdf[:-4]
 
 localpdf = []
 if nomepdf:
@@ -15,19 +15,24 @@ if nomepdf:
     for arquivo in pdfsencontrados:
         if nomepdf.lower() in arquivo.name.lower():
             localpdf.append(arquivo)
-            
 
-if len(localpdf[0]):
-    print(f"Arquivo(s) encontrado(s): {localpdf}, Qual deseja abrir: [1] {localpdf[0]}, [2] {localpdf[1]}")
+pdfescolhido = None
 
-try:
-    entrada = int(input("[1] [2] [3]"))
-    nunero = int(entrada - 1)
-except ValueError:
-    print(f"Erro: digite um número inteiro válido.")
+if not localpdf:
+    print(f"Não encontrado '{nomepdf}' em {pastadownloads}, verifique a grafia.")
+elif len(localpdf) == 1:
+    pdfescolhido = localpdf[0]
 else:
-    print(f"Não encontrado '{nomepdf}' em {pastadownloads}, verifique a grafia")
+    for i, arquivo in enumerate(localpdf, start=1):
+        print(f"[{i}] {arquivo.name}")
+    try:
+        numero = int(input("Qual deseja abrir? ")) - 1
+        if 0 <= numero < len(localpdf):
+            pdfescolhido = localpdf[numero]
+        else:
+            print(f"Erro: escolha um número entre 1 e {len(localpdf)}.")
+    except ValueError:
+        print("Erro: digite um número inteiro válido.")
 
-pdfescolhido = localpdf
-
-
+if pdfescolhido:
+    print(f"Abrindo: {pdfescolhido}")

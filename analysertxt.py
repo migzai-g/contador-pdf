@@ -42,3 +42,7 @@ leitor = PdfReader(pdfescolhido)
 paginas_total = len(leitor.pages)
 
 print(paginas_total)
+
+indice = 0
+texto_pag = leitor.pages[60].extract_text()
+print(texto_pag)

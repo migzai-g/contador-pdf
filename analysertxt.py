@@ -36,3 +36,9 @@ else:
 
 if pdfescolhido:
     print(f"Abrindo: {pdfescolhido}")
+
+leitor = PdfReader(pdfescolhido)
+
+paginas_total = len(leitor.pages)
+
+print(paginas_total)
